@@ -84,10 +84,53 @@ box-shadow:0 16px 44px rgba(0,0,0,.55)}
 #gl canvas{display:block}
 #topBar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9;
 text-align:center;pointer-events:none;width:min(96vw,680px)}
-#turnBanner{display:inline-block;background:rgba(10,14,36,.82);border:1px solid var(--line);border-radius:999px;
-padding:9px 22px;font-weight:900;font-size:1.06rem;backdrop-filter:blur(8px);box-shadow:0 10px 28px rgba(0,0,0,.4)}
-#turnBanner.mine{color:var(--acc);border-color:rgba(255,217,61,.55)}
-#lastAction{margin-top:7px;color:#e8edff;font-weight:700;font-size:.92rem;text-shadow:0 2px 10px #000,0 0 22px rgba(0,0,0,.6)}
+#turnBanner{position:fixed;left:50%;bottom:calc(202px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;
+display:inline-block;background:rgba(10,14,36,.92);border:2px solid var(--line);border-radius:999px;color:#fff;
+padding:11px 28px;font-weight:900;font-size:1.14rem;box-shadow:0 12px 32px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap}
+#turnBanner.mine{background:linear-gradient(180deg,#ffe873,#ffd93d);color:#2a1e00;border-color:#fff3b0;
+box-shadow:0 0 0 3px rgba(255,217,61,.45),0 14px 36px rgba(255,190,30,.45)}
+#lastAction{display:inline-block;margin-top:2px;color:#fff;font-weight:800;font-size:.98rem;
+background:rgba(8,11,30,.92);border:1px solid rgba(255,255,255,.28);border-radius:13px;padding:9px 18px;
+box-shadow:0 10px 28px rgba(0,0,0,.5)}
+#btnQuit,#btnLeaveLobby{background:linear-gradient(180deg,#ff7a5c,#e83e2b)!important;color:#fff!important;
+border:2px solid #ffb3a3!important;font-weight:900;box-shadow:0 8px 22px rgba(232,62,43,.5)}
+/* player list (top-left) + vertical mic/emoji/text buttons beside it */
+#sidePanel{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:12;display:none;gap:8px;align-items:flex-start}
+#sidePanel.on{display:flex}
+#gamePlayerList{display:flex;flex-direction:column;gap:5px;max-height:62dvh;overflow-y:auto;padding:8px;
+background:rgba(8,11,30,.88);border:1px solid rgba(255,255,255,.25);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+#gamePlayerList .gp{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;color:#fff;
+background:rgba(255,255,255,.07);border-radius:10px;padding:5px 7px;min-width:158px}
+#gamePlayerList .gp .dot{width:10px;height:10px;border-radius:50%;flex:none}
+#gamePlayerList .gp .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}
+#gamePlayerList .gp .adm{background:#ffd93d;color:#2a1e00;border-radius:6px;padding:1px 5px;font-size:.62rem;font-weight:900}
+#gamePlayerList .gp .cnt{color:#cdd8ff;font-size:.72rem}
+#gamePlayerList .gp button{padding:4px 7px;font-size:.68rem;border-radius:8px;box-shadow:none}
+#gamePlayerList .gp .muteBtn{background:#2f7de1;color:#fff}
+#gamePlayerList .gp .muteBtn.muted{background:#e83e2b}
+#gamePlayerList .gp .kickBtn{background:#e83e2b;color:#fff}
+#gamePlayerList .gp .catchBtn{background:#ffd93d;color:#2a1e00}
+#sideBtns{display:flex;flex-direction:column;gap:8px}
+#sideBtns button{width:52px;height:52px;border-radius:50%;font-size:1.35rem;padding:0;display:grid;place-items:center;
+background:rgba(8,11,30,.92);color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+#sideBtns button.on{background:linear-gradient(180deg,#5fd97e,#35b558);border-color:#c9ffd6}
+#emojiPanel,#textPanel{position:fixed;top:calc(10px + env(safe-area-inset-top));left:252px;z-index:13;display:none;
+background:rgba(8,11,30,.95);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:10px;
+box-shadow:0 16px 40px rgba(0,0,0,.6);max-width:min(320px,72vw)}
+#emojiPanel.on,#textPanel.on{display:block}
+#emojiRow{display:flex;gap:4px;align-items:center}
+#emojiRow button,#emojiGrid button{background:transparent;box-shadow:none;font-size:1.7rem;padding:5px;border-radius:10px}
+#emojiRow button:hover,#emojiGrid button:hover{background:rgba(255,255,255,.14)}
+#emojiPlus{font-size:1.5rem!important;font-weight:900;color:#fff;border:2px dashed rgba(255,255,255,.5)!important;width:44px;height:44px}
+#emojiGrid{display:none;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:8px}
+#emojiGrid.on{display:grid}
+#textPanel{width:min(300px,72vw)}
+#textPanel .row{margin-top:8px}
+#bubbleLayer{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.chatBubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#141a33;font-weight:800;
+border-radius:14px;padding:8px 13px;font-size:.95rem;max-width:240px;text-align:center;word-break:break-word;
+box-shadow:0 10px 26px rgba(0,0,0,.45);border:2px solid rgba(20,26,51,.15)}
+.chatBubble.emojiOnly{background:transparent;border:0;box-shadow:none;font-size:2.6rem;padding:0}
 #cornerBtns{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:10;display:flex;gap:8px}
 #cornerBtns button{padding:9px 13px;font-size:.82rem;border-radius:12px}
 #lookHint{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;color:#dbe4ff;font-size:.78rem;
@@ -133,8 +176,14 @@ box-shadow:0 -6px 22px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.3,
  @keyframes shakeM{0%,100%{margin-left:-16px}25%{margin-left:-22px}75%{margin-left:-10px}}
  #actions button{min-width:118px;padding:13px 14px}
  #lookHint{display:none}.handArm{display:none}
- #turnBanner{font-size:.96rem;padding:8px 16px}
- #topBar{top:calc(54px + env(safe-area-inset-top))}
+ #turnBanner{font-size:1rem;padding:9px 20px;bottom:calc(176px + env(safe-area-inset-bottom))}
+ #gamePlayerList .gp{min-width:128px;font-size:.74rem}
+ #gamePlayerList .gp .nm{max-width:64px}
+ #sideBtns button{width:46px;height:46px;font-size:1.2rem}
+ #emojiPanel,#textPanel{left:50%;transform:translateX(-50%);top:auto;
+  bottom:calc(196px + env(safe-area-inset-bottom));max-width:94vw}
+ #topBar{top:calc(196px + env(safe-area-inset-top))}
+ #btnMap,#btnView{display:none}
  #cornerBtns{top:calc(8px + env(safe-area-inset-top));right:8px}
  #cornerBtns button{padding:8px 10px;font-size:.76rem}
  #lastAction{font-size:.82rem}
@@ -174,7 +223,7 @@ box-shadow:0 -6px 22px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.3,
   <label>Play with friends online (short room code)</label>
   <div class="banner"><b>How online works:</b> create a room and share the 5-digit code — everyone types the
   same code. It uses free PeerJS cloud signalling, so no account or server setup. Honest limits: the room
-  creator's browser referees the match and must stay in the game (if they leave, the room ends), and very
+  creator's browser referees the match; if the admin leaves or closes their browser, admin passes to the next player and the game continues. Very
   strict networks / some mobile data can block the direct connection.</div>
   <button id="btnCreate" style="width:100%;margin-top:10px">Create online room</button>
   <label>Join a friend's room</label>
@@ -212,7 +261,7 @@ box-shadow:0 -6px 22px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.3,
    </div>
    <button id="btnStart" class="blue" style="width:100%;margin-top:12px;font-size:1.1rem">Start match</button>
   </div>
-  <p class="small center" id="waitNote">Waiting for the room creator to start…</p>
+  <p class="small center" id="waitNote">Waiting for the admin to start…</p>
   <div class="row mt">
    <button id="btnCopyCode" class="ghost">Copy invite</button>
    <button id="btnLeaveLobby" class="ghost">Leave</button>
@@ -223,19 +272,33 @@ box-shadow:0 -6px 22px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.3,
 <section class="screen" id="game">
  <div id="gl"></div>
  <div class="handArm" id="armL"></div><div class="handArm" id="armR"></div>
- <div id="topBar"><div id="turnBanner">…</div><div id="lastAction"></div></div>
+ <div id="topBar"><div id="lastAction"></div></div><div id="turnBanner">…</div>
  <div id="cornerBtns">
   <button id="btnMap" class="ghost" title="Change place (your view only)">Place</button>
   <button id="btnView" class="ghost" title="Reset view">Reset view</button>
   <button id="btnQuit" class="ghost">Leave</button>
  </div>
  <div id="lookHint">Drag to look around<br>Click scene = mouse look · Esc = release</div>
+ <div id="sidePanel">
+  <div id="gamePlayerList" aria-label="Players"></div>
+  <div id="sideBtns">
+   <button id="btnMic" title="Microphone on/off" aria-label="Microphone on or off">🎤</button>
+   <button id="btnEmoji" title="Send emoji" aria-label="Send emoji">😀</button>
+   <button id="btnText" title="Send a message" aria-label="Send a message">💬</button>
+  </div>
+ </div>
+ <div id="emojiPanel"><div id="emojiRow"></div><div id="emojiGrid"></div></div>
+ <div id="textPanel">
+  <input id="chatInput" maxlength="120" placeholder="Message everyone…">
+  <div class="row"><button id="btnSendChat" class="blue">Send</button><button id="btnCloseChat" class="ghost">Close</button></div>
+ </div>
+ <div id="bubbleLayer"></div>
  <div id="bottomUI">
   <div id="hand"></div>
   <div id="actions">
    <button id="btnDraw" class="blue">Draw Card</button>
    <button id="btnUno" class="red">Call Uno!</button>
-   <button id="btnPass" class="ghost" style="display:none">Pass</button>
+   <button id="btnPass" class="ghost" style="display:none">Pass turn</button>
    <button id="btnCatch" class="ghost" style="display:none">Catch! +2</button>
   </div>
  </div>
@@ -293,7 +356,7 @@ class Room{
   if(this.players.length>=this.settings.maxPlayers)throw{code:'full',message:'Room is full (10 players max).'};
   const p={id:'p'+(this.nextId++),name,color:cleanColor(o.color),
    avatar:AVATARS.includes(o.avatar)?o.avatar:'fox',
-   photo:cleanPhoto(o.photo),isBot:false,connected:true};
+   photo:cleanPhoto(o.photo),isBot:false,connected:true,peerId:o.peerId||null};
   this.players.push(p);if(!this.hostId)this.hostId=p.id;this.seq++;
   return p;
  }
@@ -303,17 +366,42 @@ class Room{
   const name=BOT_NAMES.find(n=>!used.has(n))||('Bot '+(this.players.length+1));
   const p={id:'p'+(this.nextId++),name,
    color:['#ff6b6b','#ffd93d','#6bcb77','#4da3ff','#b983ff','#ff9f45','#ff7eb6','#2fd4c4','#ffa94d','#8ce99a'][this.players.length%10],
-   avatar:AVATARS[this.players.length%AVATARS.length],photo:null,isBot:true,connected:true};
+   avatar:AVATARS[this.players.length%AVATARS.length],photo:null,isBot:true,connected:true,peerId:null};
   this.players.push(p);this.seq++;return p;
  }
- disconnect(id){const p=this.byId(id);if(!p)return;p.connected=false;this.seq++;
-  if(this.phase==='lobby'&&this.hostId===id){const h=this.humans().find(x=>x.connected);if(h)this.hostId=h.id;}}
- leave(id){
-  if(this.phase==='lobby'){this.players=this.players.filter(x=>x.id!==id);
-   if(this.hostId===id){const h=this.humans()[0];this.hostId=h?h.id:null;}}
-  else this.disconnect(id);
-  this.seq++;
+ // Remove a player who left / was kicked / closed their browser.
+ // Game continues: turn advances if it was theirs, admin transfers.
+ removePlayer(id,now=Date.now()){
+  const p=this.byId(id);if(!p)return false;
+  const g=this.g;
+  if(this.phase==='playing'&&g){
+   const idx=g.order.indexOf(id),wasCurrent=idx===g.current;
+   if(idx>=0){g.order.splice(idx,1);delete g.hands[id];
+    if(idx<g.current)g.current--;
+    if(wasCurrent){g.drawnId=null;g.pendingDraw=0;
+     if(g.order.length)g.current=g.dir===1
+      ?((idx%g.order.length)+g.order.length)%g.order.length
+      :((idx-1)%g.order.length+g.order.length)%g.order.length;
+     g.turnStarted=now;g.botDue=now+1050;}}
+   if(g.unoVulnerable&&g.unoVulnerable.id===id)g.unoVulnerable=null;
+   g.last=p.name+' left the game';
+  }
+  this.players=this.players.filter(x=>x.id!==id);
+  if(this.hostId===id){
+   const orderIds=g?g.order:this.players.map(x=>x.id);
+   const next=orderIds.map(x=>this.byId(x)).find(x=>x&&!x.isBot&&x.connected)
+    ||this.humans().find(x=>x.connected);
+   this.hostId=next?next.id:null;
+   if(next&&g)g.last+=' — '+next.name+' is now admin';
+  }
+  if(this.phase==='playing'&&g&&g.order.length<2){
+   const w=g.order[0]?this.byId(g.order[0]):null;
+   if(w)this.unoFinish(w);else{this.phase='finished';this.result={winnerId:null,headline:'Match ended',detail:'Everyone else left.'};}
+  }
+  this.seq++;return true;
  }
+ disconnect(id,now){return this.removePlayer(id,now);}
+ leave(id,now){return this.removePlayer(id,now);}
  act(id,msg,now=Date.now()){
   const p=this.byId(id);if(!p||p.isBot)return err('not_in_room','You are not in this room.');
   this.lastActivity=now;const t=msg&&msg.type;
@@ -324,6 +412,11 @@ class Room{
    if(t==='removeBot'){if(p.id!==this.hostId||this.phase!=='lobby')return err('cannot','Cannot remove bots now.');
     const b=[...this.players].reverse().find(x=>x.isBot);
     if(b)this.players=this.players.filter(x=>x.id!==b.id);this.seq++;return ok();}
+   if(t==='kick'){
+    if(p.id!==this.hostId)return err('host_only','Only the admin can kick players.');
+    if(!msg.targetId||msg.targetId===p.id||!this.byId(msg.targetId))
+     return err('cannot','That player cannot be kicked.');
+    this.removePlayer(msg.targetId,now);return{ok:true,kicked:msg.targetId};}
    if(t==='start')return this.start(p,now);
    if(t==='rematch'){if(this.phase!=='finished')return err('cannot','Match is not finished.');
     if(p.id!==this.hostId)return err('host_only','Only the room creator can start the rematch.');
@@ -442,9 +535,10 @@ class Room{
    else if(card.v==='skip')steps=2;
    else if(card.v==='+2'||card.v==='+4'){
     const amt=card.v==='+2'?2:4;
-    if(this.settings.stack){g.pendingDraw+=amt;steps=1;}
-    else{const victim=g.order[((g.current+g.dir)%n+n)%n];this.unoDrawCards(victim,amt);
-     g.last+=' — '+this.byId(victim).name+' draws '+amt;steps=2;}
+    // No auto-draw: next player's Draw button becomes "Draw N cards".
+    g.pendingDraw+=amt;steps=1;
+    const victim=g.order[((g.current+g.dir)%n+n)%n];
+    g.last+=' — '+this.byId(victim).name+' must draw '+amt;
    }
    this.unoAdvance(steps,now);this.seq++;return ok();
   }
@@ -490,11 +584,20 @@ class Room{
    changed=true;}
   return changed;
  }
+ snapshot(){
+  return JSON.parse(JSON.stringify({code:this.code,phase:this.phase,seq:this.seq,
+   rngState:this.rngState,players:this.players,hostId:this.hostId,nextId:this.nextId,
+   settings:this.settings,g:this.g,result:this.result}));
+ }
+ static restore(snap){
+  const r=new Room(snap.code);Object.assign(r,JSON.parse(JSON.stringify(snap)));
+  r.lastActivity=Date.now();return r;
+ }
  viewFor(id){
   const base={code:this.code,phase:this.phase,seq:this.seq,hostId:this.hostId,you:id,
    settings:{...this.settings},map:this.resolvedMap(),result:this.result,
    players:this.players.map(p=>({id:p.id,name:p.name,color:p.color,avatar:p.avatar,
-    photo:p.photo,isBot:p.isBot,connected:p.connected}))};
+    photo:p.photo,isBot:p.isBot,connected:p.connected,peerId:p.peerId||null}))};
   const g=this.g;
   if(g){
    const myTurn=g.order[g.current]===id;
@@ -530,7 +633,10 @@ const MAP_NAMES={cafe:'NYC Café',living:'Living Room',garden:'Blossom Garden'};
 const app={mode:null,room:null,myId:null,state:null,photo:null,
  color:PLAYER_COLORS[Math.floor(Math.random()*PLAYER_COLORS.length)],avatar:'fox',
  mapChoice:'auto',viewMap:null,totalPlayers:4,timer:null,
- peer:null,conns:new Map(),guestConn:null,code:null,lastSeq:-1,lastPhase:null};
+ peer:null,conns:new Map(),guestConn:null,code:null,lastSeq:-1,lastPhase:null,
+ myPeerId:null,muted:new Set(),micOn:false,localStream:null,calls:new Map(),
+ lastSnapshot:null,lastHostSeen:0,lastSeen:new Map(),netTimer:null,
+ leaving:false,kicked:false,migrating:false};
 let toastTimer=null;
 function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='on'+(bad?' bad':'');
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='',3400);}
@@ -547,7 +653,7 @@ function profile(){
  if(!name){toast('Enter your name first — friends need to know who you are.',true);
   $('#playerName').focus();return null;}
  localStorage.setItem('chroma_name',name);
- return{name,color:app.color,avatar:app.avatar,photo:app.photo};
+ return{name,color:app.color,avatar:app.avatar,photo:app.photo,peerId:app.myPeerId};
 }
 /* ---------- menu widgets ---------- */
 function buildMenu(){
@@ -590,7 +696,8 @@ function updateCountNote(){
 }
 /* ---------- state flow ---------- */
 function onState(st){
- app.state=st;
+ app.state=st;app.lastHostSeen=Date.now();
+ $('#sidePanel').classList.toggle('on',st.phase!=='lobby');
  if(st.phase==='lobby'){show('lobby');renderLobby();}
  else{show('game');init3D();syncScene(st);}
  if(st.phase!==app.lastPhase){
@@ -599,13 +706,268 @@ function onState(st){
   app.lastPhase=st.phase;}
  if(st.phase!=='lobby')renderGame(st);
 }
+function successorId(){
+ if(!app.room)return null;
+ const ids=app.room.g?app.room.g.order:app.room.players.map(x=>x.id);
+ const n=ids.map(x=>app.room.byId(x)).find(x=>x&&!x.isBot&&x.id!==app.room.hostId);
+ return n?n.id:null;
+}
 function broadcast(){
  // host/local: push each human their private view
  if(app.mode==='host'){
   for(const[pid,conn]of app.conns)
    if(conn.open)conn.send({type:'state',state:app.room.viewFor(pid)});
+  // Keep the next admin able to take over if this browser closes.
+  const sid=successorId(),sc=sid&&app.conns.get(sid);
+  if(sc&&sc.open)sc.send({type:'snapshot',snapshot:app.room.snapshot()});
  }
  if(app.room)onState(app.room.viewFor(app.myId));
+}
+/* ---------- chat / emoji bubbles ---------- */
+const bubbles=[];
+function showBubble(pid,text,isEmoji){
+ const layer=$('#bubbleLayer');if(!layer)return;
+ const old=bubbles.findIndex(b=>b.pid===pid);
+ if(old>=0){bubbles[old].el.remove();bubbles.splice(old,1);}
+ const el=document.createElement('div');
+ el.className='chatBubble'+(isEmoji?' emojiOnly':'');el.textContent=text;
+ layer.appendChild(el);
+ bubbles.push({pid,el,until:Date.now()+(isEmoji?3200:5200)});
+ positionBubbles();
+}
+function positionBubbles(){
+ const now=Date.now();
+ for(let i=bubbles.length-1;i>=0;i--){
+  const b=bubbles[i];
+  if(now>b.until){b.el.remove();bubbles.splice(i,1);continue;}
+  let x=innerWidth/2,y=innerHeight-300;
+  try{
+   const av=(typeof avatars!=='undefined')&&avatars[b.pid];
+   if(av&&typeof camera!=='undefined'&&camera){
+    const v=av.position.clone();v.y+=2.55;v.project(camera);
+    x=(v.x*0.5+0.5)*innerWidth;y=(-v.y*0.5+0.5)*innerHeight;
+   }
+  }catch(e){}
+  b.el.style.left=clamp(x,70,innerWidth-70)+'px';
+  b.el.style.top=clamp(y,60,innerHeight-160)+'px';
+ }
+}
+setInterval(positionBubbles,60);
+function relayChat(kind,text){
+ const clean=String(text||'').slice(0,kind==='emoji'?8:120).trim();if(!clean)return;
+ if(app.mode==='guest'){
+  if(app.guestConn&&app.guestConn.open)
+   app.guestConn.send({type:'chat',kind,text:clean});
+  else toast('Not connected to the room.',true);
+  return;
+ }
+ showBubble(app.myId,clean,kind==='emoji');
+ if(app.mode==='host')for(const[,conn]of app.conns)
+  if(conn.open)conn.send({type:'chat',from:app.myId,kind,text:clean});
+}
+/* ---------- voice (mic toggle, no hold-to-talk) ---------- */
+function silentStream(){
+ try{
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const dst=ctx.createMediaStreamDestination();
+  const osc=ctx.createOscillator(),g=ctx.createGain();g.gain.value=0;
+  osc.connect(g).connect(dst);osc.start();
+  return dst.stream;
+ }catch(e){return new MediaStream();}
+}
+function attachCall(call,pid){
+ if(!call)return;
+ const old=app.calls.get(pid);if(old&&old!==call)try{old.close();}catch(e){}
+ app.calls.set(pid,call);
+ call.on('stream',stream=>{
+  let a=document.getElementById('voice-'+pid);
+  if(!a){a=document.createElement('audio');a.id='voice-'+pid;a.autoplay=true;
+   document.body.appendChild(a);}
+  a.srcObject=stream;a.muted=app.muted.has(pid);
+  a.play&&a.play().catch(()=>{});
+ });
+ call.on('close',()=>{if(app.calls.get(pid)===call)app.calls.delete(pid);});
+ call.on('error',()=>{});
+}
+function pidForPeer(peerId){
+ const st=app.state;if(!st)return null;
+ const p=st.players.find(x=>x.peerId===peerId);return p?p.id:null;
+}
+function answerVoiceCall(call){
+ const pid=pidForPeer(call.peer)||call.peer;
+ try{call.answer(app.micOn&&app.localStream?app.localStream:silentStream());}catch(e){}
+ attachCall(call,pid);
+}
+function callAllVoice(){
+ if(!app.peer||!app.localStream||!app.state)return;
+ for(const p of app.state.players){
+  if(p.id===app.myId||p.isBot||!p.peerId)continue;
+  if(app.calls.has(p.id))continue;
+  try{attachCall(app.peer.call(p.peerId,app.localStream),p.id);}catch(e){}
+ }
+}
+async function toggleMic(){
+ const btn=$('#btnMic');
+ if(app.micOn){
+  app.micOn=false;
+  if(app.localStream)app.localStream.getTracks().forEach(t=>t.stop());
+  app.localStream=null;
+  for(const[,c]of app.calls)try{c.close();}catch(e){}
+  app.calls.clear();
+  btn.classList.remove('on');btn.textContent='🎤';toast('Microphone off.');
+  return;
+ }
+ try{
+  app.localStream=await navigator.mediaDevices.getUserMedia(
+   {audio:{echoCancellation:true,noiseSuppression:true}});
+ }catch(e){
+  toast('Microphone blocked — allow mic permission in your browser (needs the https link).',true);
+  return;
+ }
+ app.micOn=true;btn.classList.add('on');btn.textContent='🎙️';
+ toast('Microphone on — room players can hear you. Tap again to mute yourself.');
+ callAllVoice();
+}
+/* ---------- heartbeat + admin migration ---------- */
+function startNetHeartbeat(){
+ stopNetHeartbeat();
+ app.lastHostSeen=Date.now();
+ app.netTimer=setInterval(()=>{
+  const now=Date.now();
+  if(app.mode==='guest'){
+   if(app.guestConn&&app.guestConn.open)
+    try{app.guestConn.send({type:'ping'});}catch(e){}
+   if(!app.leaving&&!app.kicked&&!app.migrating&&app.state&&now-app.lastHostSeen>10000)
+    migrateAdmin();
+  }else if(app.mode==='host'){
+   for(const[pid,conn]of[...app.conns]){
+    if(conn.open)try{conn.send({type:'ping'});}catch(e){}
+    const seen=app.lastSeen.get(pid)||now;
+    if(now-seen>10000){ // browser closed / disappeared
+     app.conns.delete(pid);app.lastSeen.delete(pid);
+     try{conn.close();}catch(e){}
+     if(app.room&&app.room.removePlayer(pid,now)){
+      toast('A player disconnected — game continues.');broadcast();}
+    }
+   }
+  }
+ },3000);
+}
+function stopNetHeartbeat(){if(app.netTimer)clearInterval(app.netTimer);app.netTimer=null;}
+function migrateAdmin(){
+ if(app.migrating||app.leaving||app.kicked)return;
+ const st=app.state;if(!st)return;
+ app.migrating=true;
+ const ids=st.uno?st.players.map(p=>p.id):st.players.map(p=>p.id);
+ const succ=st.players.find(p=>!p.isBot&&p.id!==st.hostId);
+ toast('Admin disconnected — passing admin to the next player…');
+ if(!succ||succ.id===app.myId)claimHost();
+ else setTimeout(()=>reconnectToAdmin(0),2200);
+}
+function claimHost(attempt){
+ attempt=attempt||0;
+ if(!app.lastSnapshot){
+  toast('Admin left before the game state could transfer — room cannot continue.',true);
+  app.migrating=false;return;
+ }
+ const oldHost=app.state?app.state.hostId:null;
+ app.room=Room.restore(app.lastSnapshot);
+ if(oldHost&&oldHost!==app.myId)app.room.removePlayer(oldHost,Date.now());
+ app.room.hostId=app.myId;app.mode='host';
+ const me=app.room.byId(app.myId);if(me){me.connected=true;me.peerId=app.myPeerId;}
+ try{if(app.guestConn)app.guestConn.close();}catch(e){}
+ try{if(app.peer)app.peer.destroy();}catch(e){}
+ app.conns.clear();app.lastSeen.clear();
+ const peer=new Peer(peerIdFor(app.code),{debug:0});app.peer=peer;
+ peer.on('open',id=>{
+  app.myPeerId=id;const m=app.room.byId(app.myId);if(m)m.peerId=id;
+  app.migrating=false;startTicking();startNetHeartbeat();broadcast();
+  toast('You are now admin — game continues.');
+  if(app.micOn)callAllVoice();
+ });
+ peer.on('connection',conn=>attachHostConn(conn));
+ peer.on('call',answerVoiceCall);
+ peer.on('error',e=>{
+  if(e.type==='unavailable-id'&&attempt<12)
+   setTimeout(()=>claimHost(attempt+1),1500);
+  else if(attempt>=12){app.migrating=false;
+   toast('Could not take over the room code. Try rejoining with the same code.',true);}
+ });
+}
+function reconnectToAdmin(attempt){
+ if(app.leaving||app.kicked||app.mode==='host')return;
+ if(attempt>14){app.migrating=false;
+  toast('Could not reconnect to the new admin. Rejoin with the same code.',true);return;}
+ try{if(app.guestConn)app.guestConn.close();}catch(e){}
+ const conn=app.peer.connect(peerIdFor(app.code),{reliable:true});
+ app.guestConn=conn;let opened=false;
+ conn.on('open',()=>{opened=true;
+  conn.send({type:'rejoin',playerId:app.myId,peerId:app.myPeerId});});
+ conn.on('data',m=>guestData(m));
+ conn.on('close',()=>{if(app.mode==='guest'&&!app.leaving&&!app.kicked&&!app.migrating)
+  migrateAdmin();});
+ setTimeout(()=>{if(!opened&&app.migrating)reconnectToAdmin(attempt+1);},3500);
+}
+function guestData(m){
+ if(!m)return;app.lastHostSeen=Date.now();
+ if(m.type==='joined'){app.myId=m.playerId;app.migrating=false;
+  toast('Joined room '+m.code);
+  if(app.micOn)callAllVoice();}
+ else if(m.type==='state'){onState(m.state);if(app.micOn)callAllVoice();}
+ else if(m.type==='snapshot')app.lastSnapshot=m.snapshot;
+ else if(m.type==='chat')showBubble(m.from,m.text,m.kind==='emoji');
+ else if(m.type==='kicked'){app.kicked=true;toast('The admin removed you from the room.',true);
+  teardownNet();show('menu');}
+ else if(m.type==='hostLeaving'){if(!app.migrating)migrateAdmin();}
+ else if(m.type==='error')toast(m.message,true);
+}
+function attachHostConn(conn){
+ let pid=null;
+ conn.on('data',m=>{
+  if(!m)return;
+  if(pid)app.lastSeen.set(pid,Date.now());
+  if(m.type==='join'&&!pid){
+   try{const pl=app.room.join(m.profile);pid=pl.id;
+    app.conns.set(pid,conn);app.lastSeen.set(pid,Date.now());
+    conn.send({type:'joined',playerId:pid,code:app.code});
+    broadcast();toast(pl.name+' joined the room.');
+   }catch(e){conn.send({type:'error',message:e.message||'Could not join.'});
+    setTimeout(()=>conn.close(),300);}
+  }else if(m.type==='rejoin'&&!pid){
+   const pl=app.room.byId(m.playerId);
+   if(!pl){conn.send({type:'error',message:'That seat is gone — join as a new player in the lobby.'});
+    setTimeout(()=>conn.close(),300);return;}
+   pid=pl.id;pl.connected=true;if(m.peerId)pl.peerId=m.peerId;
+   app.conns.set(pid,conn);app.lastSeen.set(pid,Date.now());
+   conn.send({type:'joined',playerId:pid,code:app.code});
+   broadcast();toast(pl.name+' reconnected.');
+  }else if(m.type==='ping'){/* heartbeat only */}
+  else if(m.type==='chat'&&pid){
+   const kind=m.kind==='emoji'?'emoji':'text';
+   const text=String(m.text||'').slice(0,kind==='emoji'?8:120).trim();
+   if(!text)return;
+   showBubble(pid,text,kind==='emoji');
+   for(const[,c]of app.conns)if(c.open)c.send({type:'chat',from:pid,kind,text});
+  }else if(m.type==='act'&&pid){
+   if(m.msg&&m.msg.type==='leave'){
+    app.conns.delete(pid);app.room.leave(pid,Date.now());broadcast();
+    try{conn.close();}catch(e){}return;}
+   const r=app.room.act(pid,m.msg,Date.now());
+   if(!r.ok)conn.send({type:'error',message:r.message});
+   if(r.kicked){
+    const tc=app.conns.get(r.kicked);
+    if(tc){try{tc.send({type:'kicked'});}catch(e){}
+     app.conns.delete(r.kicked);setTimeout(()=>{try{tc.close();}catch(e){}},250);}
+   }
+   broadcast();
+  }
+ });
+ conn.on('close',()=>{
+  if(pid&&app.conns.get(pid)===conn){
+   app.conns.delete(pid);app.lastSeen.delete(pid);
+   if(app.room&&app.mode==='host'&&app.room.removePlayer(pid,Date.now())){
+    toast('A player disconnected — game continues.');broadcast();}
+  }});
 }
 function send(msg){
  if(app.mode==='guest'){
@@ -615,8 +977,13 @@ function send(msg){
  }
  if(!app.room)return;
  if(msg.type==='leave'){leaveGame();return;}
- const r=app.room.act(app.myId,msg);
+ const r=app.room.act(app.myId,msg,Date.now());
  if(!r.ok)toast(r.message,true);
+ if(r.kicked&&app.mode==='host'){
+  const tc=app.conns.get(r.kicked);
+  if(tc){try{tc.send({type:'kicked'});}catch(e){}
+   app.conns.delete(r.kicked);setTimeout(()=>{try{tc.close();}catch(e){}},250);}
+ }
  broadcast();
 }
 function startTicking(){
@@ -627,7 +994,12 @@ function startTicking(){
 }
 function stopTicking(){if(app.timer)clearInterval(app.timer);app.timer=null;}
 function teardownNet(){
- stopTicking();
+ stopTicking();stopNetHeartbeat();
+ if(app.micOn)toggleMic();
+ $('#sidePanel').classList.remove('on');
+ $('#emojiPanel').classList.remove('on');$('#textPanel').classList.remove('on');
+ bubbles.forEach(b=>b.el.remove());bubbles.length=0;
+ app.lastSnapshot=null;app.migrating=false;app.leaving=false;app.kicked=false;
  for(const[,c]of app.conns)try{c.close();}catch(e){}
  app.conns.clear();
  if(app.guestConn)try{app.guestConn.close();}catch(e){}
@@ -635,7 +1007,19 @@ function teardownNet(){
  app.peer=null;app.guestConn=null;app.room=null;app.mode=null;app.state=null;
  app.lastPhase=null;app.viewMap=null;
 }
-function leaveGame(){teardownNet();show('menu');}
+function leaveGame(){
+ if(app.mode==='guest'&&app.guestConn&&app.guestConn.open){
+  app.leaving=true;
+  try{app.guestConn.send({type:'act',msg:{type:'leave'}});}catch(e){}
+  setTimeout(()=>{teardownNet();show('menu');},350);return;
+ }
+ if(app.mode==='host'){
+  app.leaving=true;
+  for(const[,c]of app.conns)if(c.open)try{c.send({type:'hostLeaving'});}catch(e){}
+  setTimeout(()=>{teardownNet();show('menu');},450);return;
+ }
+ teardownNet();show('menu');
+}
 /* ---------- bot game ---------- */
 function startBots(){
  const p=profile();if(!p)return;
@@ -674,34 +1058,16 @@ async function createRoom(){
  app.room=new Room(app.code);app.room.settings.map=app.mapChoice;
  app.myId=app.room.join(p).id;
  const peer=new Peer(peerIdFor(app.code),{debug:0});app.peer=peer;
- peer.on('open',()=>{startTicking();broadcast();
-  toast('Room '+app.code+' created — share the code!');});
+ peer.on('open',id=>{app.myPeerId=id;
+  const me=app.room.byId(app.myId);if(me)me.peerId=id;
+  startTicking();startNetHeartbeat();broadcast();
+  toast('Room '+app.code+' created — share the code! You are admin.');});
+ peer.on('call',answerVoiceCall);
  peer.on('error',e=>{
   if(e.type==='unavailable-id'){toast('That code was taken — creating another…');
    setTimeout(createRoom,400);}
   else toast('Online error: '+e.type+'. Check internet and retry.',true);});
- peer.on('connection',conn=>{
-  let pid=null;
-  conn.on('data',m=>{
-   if(!m)return;
-   if(m.type==='join'&&!pid){
-    try{const pl=app.room.join(m.profile);pid=pl.id;
-     app.conns.set(pid,conn);
-     conn.send({type:'joined',playerId:pid,code:app.code});
-     broadcast();
-     toast(pl.name+' joined the room.');
-    }catch(e){conn.send({type:'error',message:e.message||'Could not join.'});
-     setTimeout(()=>conn.close(),300);}
-   }else if(m.type==='act'&&pid){
-    if(m.msg&&m.msg.type==='leave'){app.room.leave(pid);broadcast();conn.close();return;}
-    const r=app.room.act(pid,m.msg);
-    if(!r.ok)conn.send({type:'error',message:r.message});
-    broadcast();
-   }
-  });
-  conn.on('close',()=>{if(pid){app.conns.delete(pid);
-   if(app.room){app.room.disconnect(pid);broadcast();}}});
- });
+ peer.on('connection',conn=>attachHostConn(conn));
 }
 async function joinRoom(){
  const p=profile();if(!p)return;
@@ -713,20 +1079,18 @@ async function joinRoom(){
  teardownNet();app.mode='guest';app.code=code;
  const peer=new Peer({debug:0});app.peer=peer;
  let joined=false;
- peer.on('open',()=>{
+ peer.on('open',id=>{
+  app.myPeerId=id;
   const conn=peer.connect(peerIdFor(code),{reliable:true});app.guestConn=conn;
-  conn.on('open',()=>conn.send({type:'join',profile:p}));
-  conn.on('data',m=>{
-   if(!m)return;
-   if(m.type==='joined'){joined=true;app.myId=m.playerId;toast('Joined room '+m.code);}
-   else if(m.type==='state')onState(m.state);
-   else if(m.type==='error')toast(m.message,true);
-  });
-  conn.on('close',()=>{if(app.mode==='guest')
-   toast('Room closed — the creator left or connection dropped.',true);});
+  conn.on('open',()=>conn.send({type:'join',profile:{...p,peerId:id}}));
+  conn.on('data',m=>{if(m&&m.type==='joined')joined=true;guestData(m);});
+  conn.on('close',()=>{if(app.mode==='guest'&&joined&&!app.leaving&&!app.kicked&&!app.migrating)
+   migrateAdmin();});
+  startNetHeartbeat();
   setTimeout(()=>{if(!joined&&app.mode==='guest')
    toast('No answer from room '+code+'. Check the code, and that your friend created the room and is still in it. Some mobile networks block this connection.',true);},9000);
  });
+ peer.on('call',answerVoiceCall);
  peer.on('error',e=>{
   if(e.type==='peer-unavailable')
    toast('Room '+code+' not found. Check the code — your friend must create the room first and stay in it.',true);
@@ -743,7 +1107,7 @@ function renderLobby(){
   '<div class="pitem">'+(p.photo?'<img src="'+p.photo+'" alt="">'
    :'<div class="face">'+(AV_EMOJI[p.avatar]||'🙂')+'</div>')+
   '<span class="dot" style="background:'+p.color+'"></span><span class="nm">'+esc(p.name)+'</span>'+
-  '<span class="tag">'+(p.id===st.hostId?'room creator ':'')+(p.isBot?'bot':p.connected?'':'offline')+
+  '<span class="tag">'+(p.id===st.hostId?'👑 admin ':'')+(p.isBot?'bot':p.connected?'':'offline')+
   (p.id===app.myId?' · you':'')+'</span></div>').join('');
  $('#hostControls').style.display=isHost?'block':'none';
  $('#waitNote').style.display=isHost?'none':'block';
@@ -792,7 +1156,8 @@ function renderGame(st){
  }
  const drawBtn=$('#btnDraw');
  drawBtn.disabled=!myTurn||st.phase!=='playing'||!!u.drawnId;
- drawBtn.textContent=u.pendingDraw?'Draw +'+u.pendingDraw:'Draw Card';
+ drawBtn.textContent=(u.pendingDraw&&myTurn)?'Draw '+u.pendingDraw+' cards':'Draw Card';
+ renderSidePanel(st);
  $('#btnPass').style.display=(myTurn&&u.drawnId&&st.phase==='playing')?'block':'none';
  const vuln=u.unoVulnerable;
  $('#btnCatch').style.display=(vuln&&vuln.id!==app.myId&&!vuln.called&&st.phase==='playing')?'block':'none';
@@ -806,9 +1171,42 @@ function renderGame(st){
   const isHost=st.hostId===app.myId;
   $('#btnRematch').disabled=!isHost;
   $('#resNote').textContent=app.mode==='local'?'Play again with the same bots?'
-   :isHost?'You created the room — start the rematch when ready.'
-   :'Waiting for the room creator to start a rematch…';
+   :isHost?'You are admin — start the rematch when ready.'
+    :'Waiting for the admin to start a rematch…';
  }
+}
+function renderSidePanel(st){
+ const el=$('#gamePlayerList');if(!el)return;
+ const u=st.uno,vuln=u&&u.unoVulnerable;
+ const sig=st.players.map(p=>p.id+p.name+(p.connected?1:0)).join('|')+'/'+st.hostId+
+  '/'+(u?st.players.map(p=>u.counts[p.id]).join(','):'')+
+  '/'+(vuln?vuln.id+vuln.called:'')+'/'+[...app.muted].join(',');
+ if(el.dataset.sig===sig)return;el.dataset.sig=sig;
+ const iAmAdmin=st.hostId===app.myId;
+ el.innerHTML=st.players.map(p=>{
+  const isMe=p.id===app.myId,muted=app.muted.has(p.id);
+  return '<div class="gp"><span class="dot" style="background:'+p.color+'"></span>'+
+   '<span class="nm">'+esc(p.name)+(isMe?' (you)':'')+'</span>'+
+   (p.id===st.hostId?'<span class="adm">👑 ADMIN</span>':'')+
+   (u?'<span class="cnt">'+u.counts[p.id]+'🂠</span>':'')+
+   (!isMe?'<button class="muteBtn'+(muted?' muted':'')+'" data-mute="'+p.id+'">'+
+     (muted?'Unmute':'Mute')+'</button>':'')+
+   (vuln&&vuln.id===p.id&&!vuln.called&&!isMe?
+     '<button class="catchBtn" data-catch="1">Catch +2</button>':'')+
+   (iAmAdmin&&!isMe?'<button class="kickBtn" data-kick="'+p.id+'">Kick</button>':'')+
+   '</div>';}).join('');
+ el.querySelectorAll('[data-mute]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.mute;
+  if(app.muted.has(id))app.muted.delete(id);else app.muted.add(id);
+  const a=document.getElementById('voice-'+id);if(a)a.muted=app.muted.has(id);
+  el.dataset.sig='';renderSidePanel(app.state);
+  const pl=app.state.players.find(x=>x.id===id);
+  toast((app.muted.has(id)?'Muted ':'Unmuted ')+(pl?pl.name:'player')+' for you.');});
+ el.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{
+  const pl=app.state.players.find(x=>x.id===b.dataset.kick);
+  if(confirm('Kick '+(pl?pl.name:'this player')+' from the room?'))
+   send({type:'kick',targetId:b.dataset.kick});});
+ el.querySelectorAll('[data-catch]').forEach(b=>b.onclick=()=>send({type:'catchUno'}));
 }
 function clickCard(c,el,st){
  const u=st.uno;if(st.phase!=='playing')return;
@@ -820,7 +1218,7 @@ function clickCard(c,el,st){
   el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
   beep(170,0.13,'square',0.04);
   let why='You cannot play this card.';
-  if(u.pendingDraw)why='You cannot play this card — draw +'+u.pendingDraw+' (or stack a +2/+4 if stacking is on).';
+  if(u.pendingDraw)why='You cannot play this card — press Draw '+u.pendingDraw+' cards'+(app.state.settings.stack?' (or stack a +2/+4).':'.');
   else if(u.drawnId&&c.id!==u.drawnId)why='You cannot play this card — play the card you just drew, or pass.';
   else if(c.v==='+4')why='You cannot play Wild +4 while you hold a '+u.currentColor+' card.';
   else why='You cannot play this card — it must match '+u.currentColor.toUpperCase()+' or '+symOf(u.top)+'.';
@@ -830,7 +1228,7 @@ function clickCard(c,el,st){
  }
  if(c.c==='wild'){pendingWild=c;$('#colorPick').classList.add('on');}
  else{beep(540,0.07,'triangle',0.04);
-  send({type:'play',cardId:c.id,callUno:(u.yourHand.length===2)});}
+  send({type:'play',cardId:c.id,callUno:false});}
 }
 function shade(hex,amt){
  const n=parseInt(hex.slice(1),16);
@@ -861,6 +1259,26 @@ function wireButtons(){
    toast('Invite copied — paste it to your friend.');}
   catch(e){toast('Room code: '+st.code);}};
  $('#btnDraw').onclick=()=>{beep(340,0.06);reachOwnArm();send({type:'draw'});};
+ $('#btnMic').onclick=toggleMic;
+ const EMOJI_DEFAULT=['😀','😂','❤️','👍','🎉'];
+ const EMOJI_MORE=['😍','😎','🤔','😴','😡','🥳','👏','🙏','🔥','⭐','💯','😱','🤣','😉','🙌','💪','🍕','☕','🎮','🏆','💔','👀','🤝','✌️'];
+ const er=$('#emojiRow'),eg=$('#emojiGrid');
+ EMOJI_DEFAULT.forEach(e=>{const b=document.createElement('button');b.textContent=e;
+  b.onclick=()=>{relayChat('emoji',e);$('#emojiPanel').classList.remove('on');};er.appendChild(b);});
+ const plus=document.createElement('button');plus.id='emojiPlus';plus.textContent='+';
+ plus.title='More emojis';plus.onclick=()=>eg.classList.toggle('on');er.appendChild(plus);
+ EMOJI_MORE.forEach(e=>{const b=document.createElement('button');b.textContent=e;
+  b.onclick=()=>{relayChat('emoji',e);$('#emojiPanel').classList.remove('on');};eg.appendChild(b);});
+ $('#btnEmoji').onclick=()=>{$('#textPanel').classList.remove('on');
+  $('#emojiPanel').classList.toggle('on');};
+ $('#btnText').onclick=()=>{$('#emojiPanel').classList.remove('on');
+  const tp=$('#textPanel');tp.classList.toggle('on');
+  if(tp.classList.contains('on'))$('#chatInput').focus();};
+ const sendChat=()=>{const v=$('#chatInput').value.trim();if(!v)return;
+  relayChat('text',v);$('#chatInput').value='';$('#textPanel').classList.remove('on');};
+ $('#btnSendChat').onclick=sendChat;
+ $('#btnCloseChat').onclick=()=>$('#textPanel').classList.remove('on');
+ $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
  $('#btnPass').onclick=()=>send({type:'pass'});
  $('#btnUno').onclick=()=>{beep(990,0.15,'triangle',0.06);send({type:'callUno'});};
  $('#btnCatch').onclick=()=>send({type:'catchUno'});
@@ -879,8 +1297,7 @@ function wireButtons(){
   b.style.background=CARD_BG[c];b.title=c;b.setAttribute('aria-label',c);
   b.onclick=()=>{$('#colorPick').classList.remove('on');
    if(pendingWild){beep(540,0.07,'triangle',0.04);reachOwnArm();
-    send({type:'play',cardId:pendingWild.id,chosenColor:c,
-     callUno:(app.state.uno.yourHand.length===2)});}
+    send({type:'play',cardId:pendingWild.id,chosenColor:c,callUno:false});}
    pendingWild=null;};
   $('#pickRow').appendChild(b);});
 }
